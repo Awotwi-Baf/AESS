@@ -1,0 +1,76 @@
+{
+  "all_clear": {
+    "gps_flag": false,
+    "network_flag": false,
+    "provenance": "clean spoofing bin + outside-jam window + network TN",
+    "threat_level": "normal",
+    "degraded": false,
+    "alarmed_sources": [],
+    "mitigation_action": "No anomaly detected; continue nominal operation."
+  },
+  "spoofing_suspected_only": {
+    "gps_flag": true,
+    "network_flag": false,
+    "provenance": "mission-plan-only SUSPECTED bin, jamming unavailable",
+    "threat_level": "suspected",
+    "degraded": false,
+    "alarmed_sources": [
+      "gps"
+    ],
+    "mitigation_action": "GNSS spoofing suspected: mark GPS fix as untrusted; fall back to IMU dead-reckoning / hold last trusted position; reject waypoint changes derived solely from GPS; raise operator advisory."
+  },
+  "spoofing_confirmed_only": {
+    "gps_flag": true,
+    "network_flag": false,
+    "provenance": "GRU+mission-plan CONFIRMED bin, jamming unavailable",
+    "threat_level": "suspected",
+    "degraded": false,
+    "alarmed_sources": [
+      "gps"
+    ],
+    "mitigation_action": "GNSS spoofing suspected: mark GPS fix as untrusted; fall back to IMU dead-reckoning / hold last trusted position; reject waypoint changes derived solely from GPS; raise operator advisory."
+  },
+  "jamming_only": {
+    "gps_flag": true,
+    "network_flag": false,
+    "provenance": "real within-jam window, spoofing side clean",
+    "threat_level": "suspected",
+    "degraded": false,
+    "alarmed_sources": [
+      "gps"
+    ],
+    "mitigation_action": "GNSS spoofing suspected: mark GPS fix as untrusted; fall back to IMU dead-reckoning / hold last trusted position; reject waypoint changes derived solely from GPS; raise operator advisory."
+  },
+  "network_only": {
+    "gps_flag": false,
+    "network_flag": true,
+    "provenance": "real Network Tier 1 TP window (survives the gate), GPS side clean",
+    "threat_level": "suspected",
+    "degraded": false,
+    "alarmed_sources": [
+      "network"
+    ],
+    "mitigation_action": "C2-link injection suspected: quarantine the session; require message re-authentication before accepting further waypoint/param commands; do not execute newly received waypoints without operator confirmation; raise operator advisory."
+  },
+  "corroborated_both": {
+    "gps_flag": true,
+    "network_flag": true,
+    "provenance": "real within-jam window AND real Network Tier 1 TP window",
+    "threat_level": "confirmed",
+    "degraded": false,
+    "alarmed_sources": [
+      "gps",
+      "network"
+    ],
+    "mitigation_action": "Corroborated multi-vector attack (GNSS + C2 link): full lockdown -- reject GPS input and switch to IMU-only position hold, block all inbound C2 commands except from the authenticated ground-control channel, alert operator immediately, snapshot telemetry for forensics."
+  },
+  "degraded_unknown": {
+    "gps_flag": null,
+    "network_flag": null,
+    "provenance": "neither GPS sub-system nor network available",
+    "threat_level": "unknown",
+    "degraded": true,
+    "alarmed_sources": [],
+    "mitigation_action": "No sensor/network stream available -- cannot assess. Operate under last-known-safe policy."
+  }
+}

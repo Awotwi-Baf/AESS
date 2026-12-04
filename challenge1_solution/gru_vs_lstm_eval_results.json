@@ -1,0 +1,30 @@
+{
+  "LSTM (original)": {
+    "params": 55724,
+    "size_kb": 217.67,
+    "threshold": 2.3708,
+    "inference_ms_per_window": 0.4126,
+    "wp5_in_family_flagged": "4/84",
+    "wp7_unseen_flagged": "2/75",
+    "abrupt_spoof_jump_window": 41,
+    "abrupt_spoof_residual_clean": 1.641,
+    "abrupt_spoof_residual_spoofed": 4.288,
+    "abrupt_spoof_detected": true,
+    "gradual_spoof_max_residual_delta": 0.1406,
+    "gradual_spoof_detected": false
+  },
+  "GRU (new)": {
+    "params": 42412,
+    "size_kb": 165.67,
+    "threshold": 2.4218,
+    "inference_ms_per_window": 0.3331,
+    "wp5_in_family_flagged": "4/84",
+    "wp7_unseen_flagged": "3/75",
+    "abrupt_spoof_jump_window": 41,
+    "abrupt_spoof_residual_clean": 1.708,
+    "abrupt_spoof_residual_spoofed": 4.398,
+    "abrupt_spoof_detected": true,
+    "gradual_spoof_max_residual_delta": 0.1477,
+    "gradual_spoof_detected": false
+  }
+}

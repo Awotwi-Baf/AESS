@@ -1,0 +1,24 @@
+<section id="jamming" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow amber">Jamming</p>
+<h2 class="section-title">Cutting off the GPS signal</h2>
+<div class="facts">
+<div class="fact-row amber">
+<p class="q">What the detector watches</p>
+<h3>How healthy each GPS reading looks</h3>
+<p>Whether the drone reports a solid lock, how many satellites it sees, and how precise it claims to be. More than about 1 in 8 recent readings looking bad calls it jamming.</p>
+<p class="cols-line"><span class="cols-label">Columns it reads</span> <code>Status</code><code>Nstats</code><code>HDop</code></p>
+</div>
+<div class="fact-row amber">
+<p class="q">What the attacker targets</p>
+<h3>The GPS receiver's own on/off switch</h3>
+<p>In the simulator, the attacker flips the GPS receiver off and back on, over and over -- forcing those same three columns bad for real, not just reporting them that way.</p>
+<p class="cols-line"><span class="cols-label">Columns it forces bad</span> <code>Status</code><code>Nstats</code><code>HDop</code></p>
+</div>
+<div class="fact-row amber">
+<p class="q">Effect on a clean flight</p>
+<h3>None</h3>
+<p>A normal flight's GPS stays locked and healthy the whole time, so this check almost never fires by accident.</p>
+</div>
+</div>
+<p class="footer-note">1 of 3 -- jamming attacks the receiver itself, not the drone's belief about where it is.</p>
+</section>

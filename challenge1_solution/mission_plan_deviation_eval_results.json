@@ -1,0 +1,44 @@
+{
+  "k": 8.0,
+  "threshold_m": 1.19,
+  "calib_median_m": 0.26,
+  "calib_mad_m": 0.08,
+  "calib_missions_pooled": 6,
+  "held_out_clean": {
+    "num_points": 126,
+    "flagged_points": 0,
+    "max_deviation_m": 0.99,
+    "detected": false
+  },
+  "abrupt_200m": {
+    "num_points": 126,
+    "flagged_points": 57,
+    "max_deviation_m": 84.34,
+    "detected": true
+  },
+  "gradual_200m_slow_40pct_span": {
+    "num_points": 126,
+    "flagged_points": 55,
+    "max_deviation_m": 67.99,
+    "detected": true
+  },
+  "gradual_200m_fast_10pct_span": {
+    "num_points": 126,
+    "flagged_points": 55,
+    "max_deviation_m": 77.29,
+    "detected": true
+  },
+  "gradual_65m_slow_40pct_span": {
+    "num_points": 126,
+    "flagged_points": 56,
+    "max_deviation_m": 47.59,
+    "detected": true
+  },
+  "bonus_wp7_real_attack_unmodified": {
+    "num_points": 1851,
+    "flagged_points": 504,
+    "max_deviation_m": 11.16,
+    "detected": true,
+    "note": "wp7's own real command-injection attack, no synthetic GPS spoof applied"
+  }
+}

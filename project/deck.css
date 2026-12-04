@@ -1,0 +1,218 @@
+:root {
+  --dark: #121826;
+  --light: #FAFAF7;
+  --panel: #F1F0EA;
+  --panel-border: #E0DED4;
+  --ink: #1A2030;
+  --muted: #5B6472;
+  --accent: #3A6FD8;
+  --amber: #B9790C;
+  --red: #C23B3B;
+  --green: #1F8F54;
+}
+
+body {
+  font-family: 'IBM Plex Sans', Arial, sans-serif;
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+h1, h2, h3 {
+  font-family: 'IBM Plex Sans', Arial, sans-serif;
+  font-weight: 600;
+}
+
+section {
+  background: var(--light);
+  color: var(--ink);
+}
+section.dark {
+  background: var(--dark);
+  color: #E8EAF0;
+}
+
+.eyebrow {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
+section.dark .eyebrow { color: #8FB4F5; }
+.eyebrow.amber { color: var(--amber); }
+.eyebrow.red { color: var(--red); }
+
+.section-title {
+  font-size: 54px;
+  margin: 0 0 40px;
+  color: var(--ink);
+}
+section.dark .section-title { color: #FFFFFF; }
+
+.footer-note {
+  position: absolute;
+  bottom: 64px;
+  left: 128px;
+  right: 128px;
+  font-size: 20px;
+  color: var(--muted);
+}
+section.dark .footer-note { color: #7E8BA0; }
+
+.page-num {
+  position: absolute;
+  bottom: 64px;
+  right: 128px;
+  font-size: 20px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+section.dark .page-num { color: #7E8BA0; }
+
+/* three stacked fact rows: one question, one plain-language answer */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.fact-row {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-left: 8px solid var(--accent);
+  border-radius: 14px;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fact-row.amber { border-left-color: var(--amber); }
+.fact-row.red { border-left-color: var(--red); }
+.fact-row .q {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fact-row h3 {
+  font-size: 28px;
+  margin: 0;
+  color: var(--ink);
+}
+.fact-row p {
+  font-size: 24px;
+  line-height: 1.42;
+  color: var(--ink);
+  margin: 2px 0 0;
+}
+.fact-row .cols-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  flex-wrap: wrap;
+}
+.fact-row .cols-label {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fact-row .cols-line code {
+  font-size: 18px;
+  background: #fff;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  color: var(--ink);
+}
+
+/* packet-surface slide: attackers send vs. detectors listen */
+.packet-cols {
+  display: flex;
+  gap: 40px;
+}
+.packet-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.packet-col .col-head {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.packet-item {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-left: 7px solid var(--accent);
+  border-radius: 12px;
+  padding: 18px 24px;
+}
+.packet-item.amber { border-left-color: var(--amber); }
+.packet-item.red { border-left-color: var(--red); }
+.packet-item.neutral { border-left-color: var(--muted); }
+.packet-item .name {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.packet-item .pkts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.packet-item .pkts code {
+  font-size: 18px;
+  background: #fff;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 3px 10px;
+  color: var(--ink);
+}
+.packet-item p {
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* comparison table on the glance slide */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th {
+  text-align: left;
+  font-size: 21px;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 10px 14px;
+}
+table td {
+  font-size: 21px;
+  color: var(--ink);
+  line-height: 1.35;
+  padding: 14px 14px;
+  vertical-align: top;
+}
+table tr.row-amber td.tag { color: var(--amber); font-weight: 700; }
+table tr.row-accent td.tag { color: var(--accent); font-weight: 700; }
+table tr.row-red td.tag { color: var(--red); font-weight: 700; }
+table td code {
+  font-size: 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+  padding: 2px 7px;
+  color: var(--ink);
+}

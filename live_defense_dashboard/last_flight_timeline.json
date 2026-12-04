@@ -1,0 +1,8 @@
+{
+  "flight_start_unix": 1796101256.97955,
+  "scenario": "normal",
+  "mission_file": "/Users/awotwibaffoe/Documents/depa/Drone/drift-fairroad-2/drift-fairroad-2/simulations/missions/mission_2_wp_23.waypoints",
+  "mission_completed": false,
+  "landed_early": false,
+  "total_elapsed_s": 69.50713610649109
+}

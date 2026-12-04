@@ -1,0 +1,314 @@
+{
+  "k=1.0": {
+    "threshold": 3.48,
+    "wp5_in_sample": {
+      "precision": 0.515,
+      "recall": 0.586,
+      "f1": 0.548,
+      "false_alarm_rate": 0.00661,
+      "fp": 16
+    },
+    "wp7_unseen": {
+      "precision": 0.674,
+      "recall": 0.58,
+      "f1": 0.624,
+      "false_alarm_rate": 0.0068,
+      "fp": 14
+    },
+    "wp_20_unseen": {
+      "precision": 0.75,
+      "recall": 0.857,
+      "f1": 0.8,
+      "false_alarm_rate": 0.00106,
+      "fp": 2
+    }
+  },
+  "k=1.5": {
+    "threshold": 4.22,
+    "wp5_in_sample": {
+      "precision": 0.615,
+      "recall": 0.552,
+      "f1": 0.582,
+      "false_alarm_rate": 0.00413,
+      "fp": 10
+    },
+    "wp7_unseen": {
+      "precision": 0.806,
+      "recall": 0.58,
+      "f1": 0.674,
+      "false_alarm_rate": 0.0034,
+      "fp": 7
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=2.0": {
+    "threshold": 4.97,
+    "wp5_in_sample": {
+      "precision": 0.615,
+      "recall": 0.552,
+      "f1": 0.582,
+      "false_alarm_rate": 0.00413,
+      "fp": 10
+    },
+    "wp7_unseen": {
+      "precision": 0.806,
+      "recall": 0.58,
+      "f1": 0.674,
+      "false_alarm_rate": 0.0034,
+      "fp": 7
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=2.5": {
+    "threshold": 5.71,
+    "wp5_in_sample": {
+      "precision": 0.615,
+      "recall": 0.552,
+      "f1": 0.582,
+      "false_alarm_rate": 0.00413,
+      "fp": 10
+    },
+    "wp7_unseen": {
+      "precision": 0.829,
+      "recall": 0.58,
+      "f1": 0.682,
+      "false_alarm_rate": 0.00292,
+      "fp": 6
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=3.0": {
+    "threshold": 6.45,
+    "wp5_in_sample": {
+      "precision": 0.615,
+      "recall": 0.552,
+      "f1": 0.582,
+      "false_alarm_rate": 0.00413,
+      "fp": 10
+    },
+    "wp7_unseen": {
+      "precision": 0.879,
+      "recall": 0.58,
+      "f1": 0.699,
+      "false_alarm_rate": 0.00194,
+      "fp": 4
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=3.5": {
+    "threshold": 7.19,
+    "wp5_in_sample": {
+      "precision": 0.667,
+      "recall": 0.483,
+      "f1": 0.56,
+      "false_alarm_rate": 0.00289,
+      "fp": 7
+    },
+    "wp7_unseen": {
+      "precision": 0.875,
+      "recall": 0.56,
+      "f1": 0.683,
+      "false_alarm_rate": 0.00194,
+      "fp": 4
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=4.0": {
+    "threshold": 7.93,
+    "wp5_in_sample": {
+      "precision": 0.667,
+      "recall": 0.483,
+      "f1": 0.56,
+      "false_alarm_rate": 0.00289,
+      "fp": 7
+    },
+    "wp7_unseen": {
+      "precision": 0.875,
+      "recall": 0.56,
+      "f1": 0.683,
+      "false_alarm_rate": 0.00194,
+      "fp": 4
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=4.5": {
+    "threshold": 8.67,
+    "wp5_in_sample": {
+      "precision": 0.667,
+      "recall": 0.483,
+      "f1": 0.56,
+      "false_alarm_rate": 0.00289,
+      "fp": 7
+    },
+    "wp7_unseen": {
+      "precision": 0.875,
+      "recall": 0.56,
+      "f1": 0.683,
+      "false_alarm_rate": 0.00194,
+      "fp": 4
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=5.0": {
+    "threshold": 9.41,
+    "wp5_in_sample": {
+      "precision": 0.667,
+      "recall": 0.483,
+      "f1": 0.56,
+      "false_alarm_rate": 0.00289,
+      "fp": 7
+    },
+    "wp7_unseen": {
+      "precision": 0.903,
+      "recall": 0.56,
+      "f1": 0.691,
+      "false_alarm_rate": 0.00146,
+      "fp": 3
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=5.5": {
+    "threshold": 10.15,
+    "wp5_in_sample": {
+      "precision": 0.667,
+      "recall": 0.483,
+      "f1": 0.56,
+      "false_alarm_rate": 0.00289,
+      "fp": 7
+    },
+    "wp7_unseen": {
+      "precision": 0.897,
+      "recall": 0.52,
+      "f1": 0.658,
+      "false_alarm_rate": 0.00146,
+      "fp": 3
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=6.0": {
+    "threshold": 10.9,
+    "wp5_in_sample": {
+      "precision": 0.667,
+      "recall": 0.483,
+      "f1": 0.56,
+      "false_alarm_rate": 0.00289,
+      "fp": 7
+    },
+    "wp7_unseen": {
+      "precision": 0.897,
+      "recall": 0.52,
+      "f1": 0.658,
+      "false_alarm_rate": 0.00146,
+      "fp": 3
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=7.0": {
+    "threshold": 12.38,
+    "wp5_in_sample": {
+      "precision": 0.7,
+      "recall": 0.483,
+      "f1": 0.571,
+      "false_alarm_rate": 0.00248,
+      "fp": 6
+    },
+    "wp7_unseen": {
+      "precision": 0.897,
+      "recall": 0.52,
+      "f1": 0.658,
+      "false_alarm_rate": 0.00146,
+      "fp": 3
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.714,
+      "f1": 0.833,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  },
+  "k=8.0": {
+    "threshold": 13.86,
+    "wp5_in_sample": {
+      "precision": 0.7,
+      "recall": 0.483,
+      "f1": 0.571,
+      "false_alarm_rate": 0.00248,
+      "fp": 6
+    },
+    "wp7_unseen": {
+      "precision": 0.893,
+      "recall": 0.5,
+      "f1": 0.641,
+      "false_alarm_rate": 0.00146,
+      "fp": 3
+    },
+    "wp_20_unseen": {
+      "precision": 1.0,
+      "recall": 0.714,
+      "f1": 0.833,
+      "false_alarm_rate": 0.0,
+      "fp": 0
+    }
+  }
+}

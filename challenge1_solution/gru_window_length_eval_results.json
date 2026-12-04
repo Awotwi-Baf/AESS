@@ -1,0 +1,46 @@
+{
+  "GRU window=50 (original)": {
+    "threshold": 2.4218,
+    "num_windows": 75,
+    "abrupt_200m": {
+      "windows_overlapping_injection": 18,
+      "new_flags_in_region": 13,
+      "max_residual_in_region": 4.3976,
+      "detected": true
+    },
+    "gradual_200m_74s": {
+      "windows_overlapping_injection": 18,
+      "new_flags_in_region": 1,
+      "max_residual_in_region": 2.6611,
+      "detected": true
+    },
+    "gradual_65m_74s": {
+      "windows_overlapping_injection": 18,
+      "new_flags_in_region": 0,
+      "max_residual_in_region": 1.9095,
+      "detected": false
+    }
+  },
+  "GRU window=100 (new)": {
+    "threshold": 2.3289,
+    "num_windows": 36,
+    "abrupt_200m": {
+      "windows_overlapping_injection": 10,
+      "new_flags_in_region": 7,
+      "max_residual_in_region": 3.4254,
+      "detected": true
+    },
+    "gradual_200m_74s": {
+      "windows_overlapping_injection": 10,
+      "new_flags_in_region": 2,
+      "max_residual_in_region": 2.7203,
+      "detected": true
+    },
+    "gradual_65m_74s": {
+      "windows_overlapping_injection": 10,
+      "new_flags_in_region": 0,
+      "max_residual_in_region": 1.9845,
+      "detected": false
+    }
+  }
+}

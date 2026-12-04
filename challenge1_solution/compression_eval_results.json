@@ -1,0 +1,26 @@
+{
+  "compression": {
+    "raw_bytes": 222896,
+    "fp16_bytes": 115327,
+    "fp16_compression_ratio": 1.932730410051419,
+    "fp16_max_relative_weight_error": 0.011978011578321457,
+    "topk10_bytes": 40347,
+    "topk10_compression_ratio": 5.524475177832305,
+    "topk10_max_relative_weight_error": 1.0
+  },
+  "orig_flagged_windows": [
+    4,
+    6,
+    24,
+    33,
+    60
+  ],
+  "fp16_flagged_windows": [
+    4,
+    6,
+    24,
+    33,
+    60
+  ],
+  "detections_identical": true
+}

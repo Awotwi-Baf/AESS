@@ -1,0 +1,21 @@
+<section id="jamming-detail" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow">Attack Deep Dive</p>
+<h2 class="section-title">Jamming: a real GPS kill switch</h2>
+<div style="display:flex; gap:40px;">
+<div class="chain" style="flex:1.3;">
+<div class="chain-box"><h3>1. Target the simulated receiver</h3><p>Every 1.5s for the attack's duration: <code class="mono">PARAM_SET SIM_GPS1_ENABLE=0</code>, sent straight over the bridge.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow" style="background:var(--amber);"></x-shape>
+<div class="chain-box" style="border-color:var(--amber); border-width:2px;"><h3>2. GPS1 genuinely goes dark</h3><p>Not a spoofed reading -- the simulated GPS hardware itself is disabled. Nothing downstream has a real fix to report.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow" style="background:var(--amber);"></x-shape>
+<div class="chain-box"><h3>3. Degraded fix propagates for real</h3><p><code class="mono">GPS_RAW_INT</code> reports <code class="mono">fix_type&lt;3</code>, <code class="mono">satellites_visible=0</code>, <code class="mono">eph=65535</code>.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow" style="background:var(--amber);"></x-shape>
+<div class="chain-box"><h3>4. Held long enough, EKF failsafe can trigger</h3><p>A real loss-of-GPS response, up to a forced landing -- then <code class="mono">SIM_GPS1_ENABLE=1</code> restores it on stop.</p></div>
+</div>
+<div class="callout" style="flex:1; align-self:flex-start;">
+<p class="label">Why this counts as real jamming</p>
+<p>No RF exists in SITL to actually jam, so the attack goes one layer down and disables the receiver itself -- the same end state RF jamming would cause (the signal source goes blind), reached through the simulator's own enable flag instead of radio noise.</p>
+</div>
+</div>
+<p class="footer-note">Detected by a calibrated windowed check: of the last 50 GPS_RAW_INT samples, if more than 12% are degraded, verdict flips to JAMMED.</p>
+<aside>Same math as challenge1_solution's offline jamming_detector.py, just scored live instead of on a finished log.</aside>
+</section>

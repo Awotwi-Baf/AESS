@@ -1,0 +1,10 @@
+{
+  "raw_bytes": 226610,
+  "signed_bytes": 226642,
+  "tag_bytes": 32,
+  "overhead_fraction": 0.0001412117735316182,
+  "legitimate_update_accepted": true,
+  "weights_identical_after_roundtrip": true,
+  "tampered_update_rejected": true,
+  "forged_update_rejected": true
+}

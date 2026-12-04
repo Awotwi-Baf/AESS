@@ -1,0 +1,21 @@
+<section id="spoofing-detail" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow">Attack Deep Dive</p>
+<h2 class="section-title">Spoofing: a fake fix the EKF actually trusts</h2>
+<div style="display:flex; gap:40px;">
+<div class="chain" style="flex:1.3;">
+<div class="chain-box"><h3>1. Open a second, trusted GPS slot</h3><p><code class="mono">GPS2_TYPE=14</code> (external input), <code class="mono">GPS_AUTO_SWITCH=2</code> (Blend), <code class="mono">GPS_BLEND_MASK=3</code> (blend GPS1 + GPS2).</p></div>
+<x-shape kind="arrow-down" class="chain-arrow"></x-shape>
+<div class="chain-box" style="border-color:var(--accent); border-width:2px;"><h3>2. Inject a fix that drifts, not jumps</h3><p>A stream of <code class="mono">GPS_INPUT</code> messages, <code class="mono">gps_id=1</code>, <code class="mono">fix_type=3</code>, latitude walked forward ~8 m/s.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow"></x-shape>
+<div class="chain-box"><h3>3. EKF blends real + fake position</h3><p>GPS1 (real) and GPS2 (fake) are averaged -- genuinely pulls the believed position off course. Measured: ~8.7m drift in 14.2s.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow"></x-shape>
+<div class="chain-box"><h3>4. On stop, params reset -- mostly</h3><p><code class="mono">GPS2_TYPE=0</code>, switch and blend mask restored. ArduPilot still caches the GPS1/GPS2 mismatch it saw until the next reboot.</p></div>
+</div>
+<div class="callout" style="flex:1; align-self:flex-start;">
+<p class="label">Why gradual, not a teleport</p>
+<p>Blending averages the fake GPS2 against the still-real GPS1, so the believed position only moves partway toward the fake fix -- bounded drift, by design, meant to look like natural wander rather than an obvious jump a naive check would catch instantly.</p>
+</div>
+</div>
+<p class="footer-note">Detected two ways at once: any GLOBAL_POSITION_INT jump over 50m between samples, or simply the presence of a GPS_INPUT message on the link -- the real vehicle never sends one of those itself.</p>
+<aside>Either signal alone is enough to flip the verdict to SPOOFED; it holds for 8 seconds of quiet before reverting to normal.</aside>
+</section>

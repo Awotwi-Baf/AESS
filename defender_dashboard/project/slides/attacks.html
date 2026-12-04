@@ -1,0 +1,23 @@
+<section id="attacks" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow">Attacker Console</p>
+<h2 class="section-title">Three attacks, three real mechanisms</h2>
+<div class="cards">
+<div class="card">
+<p class="tag amber">Jamming</p>
+<h3>GPS kill switch</h3>
+<p>Repeats <code>PARAM_SET SIM_GPS1_ENABLE=0</code> every 2s. The fix genuinely drops to NO_FIX -- can trigger a real EKF failsafe landing.</p>
+</div>
+<div class="card">
+<p class="tag accent">GPS Spoofing</p>
+<h3>A second, fake GPS</h3>
+<p>Enables <code>GPS2_TYPE=14</code>, blends it in, then injects a drifting <code>GPS_INPUT</code> fix. The EKF genuinely bends off course -- measured ~8.7m in 14s.</p>
+</div>
+<div class="card">
+<p class="tag red">Network Injection</p>
+<h3>Fake mission traffic</h3>
+<p>Floods unsolicited <code>MISSION_COUNT</code> / <code>MISSION_ITEM_INT</code> after the real upload -- the exact burst the detector watches for.</p>
+</div>
+</div>
+<p class="footer-note">All three are real MAVLink traffic over the bridge, exploiting the same real-world weakness: the link has no authentication by default.</p>
+<aside>Stopping any of them reverts its own parameters automatically -- jamming restores SIM_GPS1_ENABLE, spoofing resets GPS2_TYPE and the blend settings.</aside>
+</section>

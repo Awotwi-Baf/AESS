@@ -1,0 +1,6 @@
+x_cm,y_cm,z_cm,speed_cms,yaw_deg,note
+0,0,150,40,0,climb straight up 150cm
+150,0,0,50,0,leg 1: forward 150cm
+0,150,0,50,0,leg 2: right 150cm
+-150,0,0,50,0,leg 3: back 150cm
+0,-150,0,50,0,leg 4: left 150cm, closes the square back at start

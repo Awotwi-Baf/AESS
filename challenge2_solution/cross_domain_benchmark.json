@@ -1,0 +1,38 @@
+[
+  {
+    "name": "GPS/IMU sensor validator (LSTM, Challenge 1)",
+    "domain": "telemetry / time-series",
+    "params": 55724,
+    "model_size_kb": 217.671875,
+    "macs": 2613632,
+    "measured_latency_ms": 0.05553571446355255,
+    "energy_uj_estimate": 12.0227072
+  },
+  {
+    "name": "Network burst-statistic detector (Challenge 1)",
+    "domain": "telemetry / time-series",
+    "params": 2,
+    "model_size_kb": 0.0078125,
+    "macs": 50,
+    "measured_latency_ms": 0.03,
+    "energy_uj_estimate": 0.00022999999999999998
+  },
+  {
+    "name": "Lightweight feature detector (Challenge 2)",
+    "domain": "vision / adversarial",
+    "params": 9,
+    "model_size_kb": 0.0703125,
+    "macs": 737289,
+    "measured_latency_ms": 1.273535499931313,
+    "energy_uj_estimate": 3.3915294
+  },
+  {
+    "name": "TinyCNN raw-pixel baseline (Challenge 2)",
+    "domain": "vision / adversarial",
+    "params": 3729,
+    "model_size_kb": 14.56640625,
+    "macs": 2654224,
+    "measured_latency_ms": 1.1445960000855848,
+    "energy_uj_estimate": 12.209430399999999
+  }
+]

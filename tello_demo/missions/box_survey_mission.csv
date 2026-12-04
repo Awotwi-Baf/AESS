@@ -1,0 +1,6 @@
+x_cm,y_cm,z_cm,speed_cms,yaw_deg,note
+150,0,30,40,0,leg 1: advance 150cm while climbing 30cm
+0,120,0,40,90,leg 2: sidestep right 120cm then yaw 90 deg CW onto new heading
+150,0,0,40,0,leg 3: advance 150cm on the new heading
+0,0,-30,30,-90,leg 4: descend 30cm back to survey altitude, yaw back -90 deg
+-150,0,0,40,0,leg 5: return leg, closes the box back near start

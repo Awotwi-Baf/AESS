@@ -1,0 +1,138 @@
+{
+  "slack_k=0.25": {
+    "slack_k": 0.25,
+    "slack": 0.9569,
+    "cusum_threshold": 10.7981,
+    "per_window_threshold": 2.4218,
+    "wp7_clean": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 0,
+      "max_cusum": 9.8164,
+      "cusum_newly_detects": false
+    },
+    "abrupt_200m": {
+      "num_windows": 75,
+      "per_window_flagged": 16,
+      "cusum_flagged": 34,
+      "max_cusum": 48.6305,
+      "cusum_newly_detects": false
+    },
+    "gradual_200m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 4,
+      "cusum_flagged": 25,
+      "max_cusum": 27.9055,
+      "cusum_newly_detects": false
+    },
+    "gradual_65m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 2,
+      "max_cusum": 10.8767,
+      "cusum_newly_detects": false
+    }
+  },
+  "slack_k=0.5": {
+    "slack_k": 0.5,
+    "slack": 1.0214,
+    "cusum_threshold": 7.9224,
+    "per_window_threshold": 2.4218,
+    "wp7_clean": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 0,
+      "max_cusum": 7.2022,
+      "cusum_newly_detects": false
+    },
+    "abrupt_200m": {
+      "num_windows": 75,
+      "per_window_flagged": 16,
+      "cusum_flagged": 34,
+      "max_cusum": 43.8887,
+      "cusum_newly_detects": false
+    },
+    "gradual_200m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 4,
+      "cusum_flagged": 25,
+      "max_cusum": 23.1637,
+      "cusum_newly_detects": false
+    },
+    "gradual_65m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 0,
+      "max_cusum": 7.3462,
+      "cusum_newly_detects": false
+    }
+  },
+  "slack_k=1.0": {
+    "slack_k": 1.0,
+    "slack": 1.1503,
+    "cusum_threshold": 4.0664,
+    "per_window_threshold": 2.4218,
+    "wp7_clean": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 0,
+      "max_cusum": 3.6967,
+      "cusum_newly_detects": false
+    },
+    "abrupt_200m": {
+      "num_windows": 75,
+      "per_window_flagged": 16,
+      "cusum_flagged": 34,
+      "max_cusum": 36.1281,
+      "cusum_newly_detects": false
+    },
+    "gradual_200m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 4,
+      "cusum_flagged": 23,
+      "max_cusum": 15.4031,
+      "cusum_newly_detects": false
+    },
+    "gradual_65m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 0,
+      "max_cusum": 3.7048,
+      "cusum_newly_detects": false
+    }
+  },
+  "slack_k=2.0": {
+    "slack_k": 2.0,
+    "slack": 1.4082,
+    "cusum_threshold": 2.5275,
+    "per_window_threshold": 2.4218,
+    "wp7_clean": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 0,
+      "max_cusum": 2.2978,
+      "cusum_newly_detects": false
+    },
+    "abrupt_200m": {
+      "num_windows": 75,
+      "per_window_flagged": 16,
+      "cusum_flagged": 34,
+      "max_cusum": 24.4372,
+      "cusum_newly_detects": false
+    },
+    "gradual_200m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 4,
+      "cusum_flagged": 23,
+      "max_cusum": 6.6978,
+      "cusum_newly_detects": false
+    },
+    "gradual_65m_74s": {
+      "num_windows": 75,
+      "per_window_flagged": 3,
+      "cusum_flagged": 0,
+      "max_cusum": 2.2978,
+      "cusum_newly_detects": false
+    }
+  }
+}

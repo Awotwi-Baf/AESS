@@ -1,0 +1,39 @@
+{
+  "checkpoint_round": 3,
+  "model_size_kb": 217.671875,
+  "threshold": 2.3832360715150833,
+  "calib_median": 0.7025601863861084,
+  "calib_mad": 0.2834000885486603,
+  "results": {
+    "wp5_in_family": {
+      "num_windows": 84,
+      "num_flagged": 5,
+      "flagged_fraction": 0.05952380952380952,
+      "flagged_indices": [
+        3,
+        21,
+        48,
+        62,
+        75
+      ],
+      "inference_ms_per_window": 0.057622619005130785,
+      "residual_mean": 0.9253249168395996,
+      "residual_max": 7.646342754364014
+    },
+    "wp7_unseen_scenario": {
+      "num_windows": 75,
+      "num_flagged": 5,
+      "flagged_fraction": 0.06666666666666667,
+      "flagged_indices": [
+        4,
+        6,
+        24,
+        33,
+        60
+      ],
+      "inference_ms_per_window": 0.06521599997843926,
+      "residual_mean": 1.0021599531173706,
+      "residual_max": 5.550747394561768
+    }
+  }
+}

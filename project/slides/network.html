@@ -1,0 +1,24 @@
+<section id="network" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow red">Network Injection</p>
+<h2 class="section-title">Slipping in extra mission commands</h2>
+<div class="facts">
+<div class="fact-row red">
+<p class="q">What the detector watches</p>
+<h3>One message type repeating far more than normal</h3>
+<p>Every packet on the line is logged with an ID for its message type and which port it came from. The detector watches how often any single message ID repeats inside a short rolling window, and whether traffic is still alternating sender/receiver like a real back-and-forth, or flooding from one side.</p>
+<p class="cols-line"><span class="cols-label">Columns it reads</span> <code>MsgID</code><code>SrcPort</code><code>Length</code><code>Timestamp</code></p>
+</div>
+<div class="fact-row red">
+<p class="q">What the attacker targets</p>
+<h3>The shared communication line itself</h3>
+<p>The attacker replays or injects the same mission message over and over from one source -- so one MsgID spikes far above its normal repeat count, and the sender never alternates the way a real request/response would.</p>
+<p class="cols-line"><span class="cols-label">Columns it distorts</span> <code>MsgID</code> <span style="color:var(--muted); font-size:17px;">(repeat count spikes)</span> <code>SrcPort</code> <span style="color:var(--muted); font-size:17px;">(stops alternating)</span></p>
+</div>
+<div class="fact-row red">
+<p class="q">Effect on a clean flight</p>
+<h3>None, almost</h3>
+<p>The drone's one real mission upload happens all at once, but the detector is built to ignore that initial burst -- it only starts counting after the real plan is already accepted, so a clean flight never trips it afterward.</p>
+</div>
+</div>
+<p class="footer-note">3 of 3 -- the value here is testing whether anything notices a stranger on the line, not whether it does damage.</p>
+</section>

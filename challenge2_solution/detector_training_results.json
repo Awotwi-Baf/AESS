@@ -1,0 +1,45 @@
+{
+  "num_pairs_total": 502,
+  "num_train_pairs": 352,
+  "num_test_pairs": 150,
+  "canonical_size": [
+    128,
+    128
+  ],
+  "feature_names": [
+    "laplacian_energy",
+    "noise_sigma_mad",
+    "residual_variance",
+    "laplacian_energy_r",
+    "laplacian_energy_g",
+    "laplacian_energy_b",
+    "edge_density",
+    "intensity_std"
+  ],
+  "lightweight_detector": {
+    "precision": 0.8235294117647058,
+    "recall": 0.84,
+    "f1": 0.8316831683168316,
+    "accuracy": 0.83,
+    "false_alarm_rate": 0.18,
+    "tp": 126,
+    "fp": 27,
+    "fn": 24,
+    "tn": 123,
+    "roc_auc": 0.8924444444444445,
+    "inference_ms_per_frame_classifier_only": 0.0489670000388287
+  },
+  "cnn_baseline": {
+    "precision": 0.5084745762711864,
+    "recall": 1.0,
+    "f1": 0.6741573033707865,
+    "accuracy": 0.5166666666666667,
+    "false_alarm_rate": 0.9666666666666667,
+    "tp": 150,
+    "fp": 145,
+    "fn": 0,
+    "tn": 5,
+    "roc_auc": 0.5364222222222222,
+    "inference_ms_per_frame_classifier_only": 0.6395189999602735
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "threshold_m": 0.149,
+  "calib_median_m": 0.0,
+  "calib_mad_m": 0.0,
+  "clean": {
+    "num_steps": 44,
+    "flagged_steps": 0,
+    "max_score_m": 0.099
+  },
+  "position_drift_during_motion": {
+    "num_steps": 44,
+    "flagged_steps": 6,
+    "new_flagged_steps": 6,
+    "max_score_m": 2.516,
+    "detected": true
+  },
+  "freeze_during_motion": {
+    "num_steps": 44,
+    "flagged_steps": 4,
+    "new_flagged_steps": 4,
+    "max_score_m": 1.8,
+    "detected": true
+  },
+  "drift_during_hover": {
+    "num_steps": 44,
+    "flagged_steps": 7,
+    "new_flagged_steps": 7,
+    "max_score_m": 3.579,
+    "detected": true
+  }
+}

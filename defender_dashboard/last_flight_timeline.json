@@ -1,0 +1,13 @@
+{
+  "flight_start_unix": 1794432811.484742,
+  "scenario": "spoofing",
+  "mission_file": "/Users/awotwibaffoe/Documents/depa/Drone/drift-fairroad-2/drift-fairroad-2/simulations/missions/mission_2_wp_23.waypoints",
+  "attacks": {
+    "spoofing_start_elapsed_s": 25.0,
+    "spoofing_end_elapsed_s": 45.0
+  },
+  "last_wp_reached_elapsed_s": 164.76113104820251,
+  "mission_completed": true,
+  "landed_early": false,
+  "total_elapsed_s": 169.76624608039856
+}

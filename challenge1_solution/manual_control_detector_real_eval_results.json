@@ -1,0 +1,29 @@
+{
+  "threshold_m": 3.355,
+  "calib_median_m": 0.0,
+  "calib_mad_m": 0.0,
+  "source": "real ArduPilot SITL flight (fly_manual_control_sitl.py)",
+  "clean": {
+    "num_steps": 73,
+    "flagged_steps": 0,
+    "max_score_m": 2.236
+  },
+  "position_drift_during_motion": {
+    "num_steps": 73,
+    "new_flagged_steps": 1,
+    "max_score_m": 4.716,
+    "detected": true
+  },
+  "freeze_during_motion": {
+    "num_steps": 73,
+    "new_flagged_steps": 0,
+    "max_score_m": 2.236,
+    "detected": false
+  },
+  "drift_during_hover": {
+    "num_steps": 73,
+    "new_flagged_steps": 4,
+    "max_score_m": 3.911,
+    "detected": true
+  }
+}

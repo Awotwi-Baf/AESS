@@ -1,0 +1,24 @@
+<section id="spoofing" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow">GPS Spoofing</p>
+<h2 class="section-title">Feeding the drone a fake location</h2>
+<div class="facts">
+<div class="fact-row">
+<p class="q">What the detector watches</p>
+<h3>Whether position and motion still agree with each other</h3>
+<p>It learns what normal flight looks like -- how position, speed, heading, and the motion sensors move together -- then watches for a reported position that drifts away from what the motion sensors say actually happened.</p>
+<p class="cols-line"><span class="cols-label">Columns it reads</span> <code>Lat</code><code>Lng</code><code>Spd</code><code>GCrs</code><code>AccX</code><code>GyrZ</code></p>
+</div>
+<div class="fact-row">
+<p class="q">What the attacker targets</p>
+<h3>The drone's own belief about where it is</h3>
+<p>The attacker opens a second, "trusted" GPS slot and feeds it a slowly drifting fake location -- a Lat/Lng that moves on its own, without the matching speed, heading, or motion-sensor readings a real move would produce.</p>
+<p class="cols-line"><span class="cols-label">Columns it fakes</span> <code>Lat</code><code>Lng</code> <span style="color:var(--muted); font-size:17px;">-- without touching Spd / GCrs / AccX / GyrZ</span></p>
+</div>
+<div class="fact-row">
+<p class="q">Effect on a clean flight</p>
+<h3>None</h3>
+<p>A normal flight's position always changes smoothly, matching how fast the drone is actually moving -- never a sudden jump, and no fake-fix messages ever appear.</p>
+</div>
+</div>
+<p class="footer-note">2 of 3 -- the only attack here that can genuinely bend the flight path, not just the data about it.</p>
+</section>

@@ -1,0 +1,30 @@
+{
+  "threshold": 6.4478,
+  "calib_median": 2.0,
+  "calib_mad": 1.0,
+  "update_size_bytes": 8,
+  "results": {
+    "wp5_in_sample": {
+      "num_windows": 2450,
+      "tp": 16,
+      "fp": 10,
+      "fn": 13,
+      "tn": 2411,
+      "precision": 0.6153846153846154,
+      "recall": 0.5517241379310345,
+      "f1": 0.5818181818181819,
+      "false_alarm_rate": 0.004130524576621231
+    },
+    "wp7_unseen_scenario": {
+      "num_windows": 2108,
+      "tp": 29,
+      "fp": 4,
+      "fn": 21,
+      "tn": 2054,
+      "precision": 0.8787878787878788,
+      "recall": 0.58,
+      "f1": 0.6987951807228915,
+      "false_alarm_rate": 0.001943634596695821
+    }
+  }
+}

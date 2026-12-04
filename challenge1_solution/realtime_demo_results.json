@@ -1,0 +1,171 @@
+{
+  "gps_detector": {
+    "model_size_kb": 217.671875,
+    "windows": 75,
+    "flagged": 5,
+    "inference_ms_per_window": 0.16777833341620862
+  },
+  "network_detector": {
+    "update_size_bytes": 8,
+    "windows": 2108,
+    "flagged": 29,
+    "scoring_ms_per_window": 0.004433309302052953,
+    "ground_truth_metrics": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 21,
+      "tn": 2058,
+      "precision": 1.0,
+      "recall": 0.58,
+      "f1": 0.7341772151898733,
+      "false_alarm_rate": 0.0
+    }
+  },
+  "fusion_timeline": [
+    {
+      "bin": 0,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 1,
+      "level": "suspected",
+      "sources": [
+        "gps"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 2,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 3,
+      "level": "suspected",
+      "sources": [
+        "network"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 4,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 5,
+      "level": "suspected",
+      "sources": [
+        "network"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 6,
+      "level": "confirmed",
+      "sources": [
+        "gps",
+        "network"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 7,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 8,
+      "level": "confirmed",
+      "sources": [
+        "gps",
+        "network"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 9,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 10,
+      "level": "suspected",
+      "sources": [
+        "network"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 11,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 12,
+      "level": "suspected",
+      "sources": [
+        "network"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 13,
+      "level": "suspected",
+      "sources": [
+        "network"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 14,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 15,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 16,
+      "level": "suspected",
+      "sources": [
+        "gps"
+      ],
+      "degraded": false
+    },
+    {
+      "bin": 17,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 18,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    },
+    {
+      "bin": 19,
+      "level": "normal",
+      "sources": [],
+      "degraded": false
+    }
+  ],
+  "confirmed_bins": 2,
+  "suspected_bins": 7,
+  "graceful_degradation_suspected_bins_gps_only": 4,
+  "real_time_headroom_gps_x": 56749.63226630448,
+  "real_time_headroom_network_x": 93514.90281830865
+}

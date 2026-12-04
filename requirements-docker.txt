@@ -1,0 +1,10 @@
+# Same as requirements.txt but without torch/torchvision (installed from CPU index in Dockerfile)
+numpy>=1.24.0
+aiohttp>=3.8.0
+matplotlib>=3.7.0
+pandas>=2.0.0
+requests>=2.32.5
+seaborn>=0.13.2
+scikit-learn>=1.3.0
+scikit-image>=0.20.0
+tqdm>=4.67.3

@@ -1,0 +1,303 @@
+{
+  "mission_2_wp_23_jamming_gps1_dropout_10s": {
+    "num_windows": 16,
+    "jam_window_s": [
+      37.0,
+      47.2
+    ],
+    "overlap_windows": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "flagged_windows": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "flagged_within_jam": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "flagged_outside_jam": [],
+    "detected": true,
+    "false_positive_windows_outside_jam": 0
+  },
+  "mission_2_wp_23_jamming_gps1_dropout_25s": {
+    "num_windows": 33,
+    "jam_window_s": [
+      37.1,
+      62.1
+    ],
+    "overlap_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_within_jam": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_outside_jam": [],
+    "detected": true,
+    "false_positive_windows_outside_jam": 0
+  },
+  "mission_2_wp_23_jamming_gps1_dropout_25s_run2": {
+    "num_windows": 20,
+    "jam_window_s": [
+      37.0,
+      62.0
+    ],
+    "overlap_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_within_jam": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_outside_jam": [],
+    "detected": true,
+    "false_positive_windows_outside_jam": 0
+  },
+  "mission_2_wp_23_jamming_gps1_dropout_25s_run3": {
+    "num_windows": 19,
+    "jam_window_s": [
+      37.1,
+      62.1
+    ],
+    "overlap_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_within_jam": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "flagged_outside_jam": [],
+    "detected": true,
+    "false_positive_windows_outside_jam": 0
+  },
+  "mission_2_wp_23_jamming_gps1_dropout_40s": {
+    "num_windows": 22,
+    "jam_window_s": [
+      37.3,
+      77.3
+    ],
+    "overlap_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "flagged_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "flagged_within_jam": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "flagged_outside_jam": [],
+    "detected": true,
+    "false_positive_windows_outside_jam": 0
+  },
+  "mission_2_wp_23_jamming_gps1_dropout_60s": {
+    "num_windows": 21,
+    "jam_window_s": [
+      37.1,
+      97.1
+    ],
+    "overlap_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "flagged_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "flagged_within_jam": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "flagged_outside_jam": [],
+    "detected": true,
+    "false_positive_windows_outside_jam": 0
+  },
+  "mission_2_wp_23_jamming_gps1_dropout_60s_run2": {
+    "num_windows": 21,
+    "jam_window_s": [
+      37.1,
+      97.1
+    ],
+    "overlap_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "flagged_windows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "flagged_within_jam": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "flagged_outside_jam": [],
+    "detected": true,
+    "false_positive_windows_outside_jam": 0
+  }
+}

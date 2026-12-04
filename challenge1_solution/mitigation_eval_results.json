@@ -1,0 +1,156 @@
+{
+  "state_machine": {
+    "num_bins": 40,
+    "num_transitions": 20,
+    "transitions": [
+      {
+        "bin": 1,
+        "from": "normal",
+        "to": "mitigating",
+        "alarm": "network"
+      },
+      {
+        "bin": 4,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 6,
+        "from": "recovering",
+        "to": "mitigating",
+        "alarm": "network"
+      },
+      {
+        "bin": 7,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 9,
+        "from": "recovering",
+        "to": "normal",
+        "alarm": null
+      },
+      {
+        "bin": 10,
+        "from": "normal",
+        "to": "mitigating",
+        "alarm": "network"
+      },
+      {
+        "bin": 11,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 12,
+        "from": "recovering",
+        "to": "mitigating",
+        "alarm": "gps_sensor"
+      },
+      {
+        "bin": 14,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 16,
+        "from": "recovering",
+        "to": "normal",
+        "alarm": null
+      },
+      {
+        "bin": 17,
+        "from": "normal",
+        "to": "mitigating",
+        "alarm": "network"
+      },
+      {
+        "bin": 18,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 20,
+        "from": "recovering",
+        "to": "mitigating",
+        "alarm": "network"
+      },
+      {
+        "bin": 25,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 27,
+        "from": "recovering",
+        "to": "mitigating",
+        "alarm": "network"
+      },
+      {
+        "bin": 28,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 30,
+        "from": "recovering",
+        "to": "normal",
+        "alarm": null
+      },
+      {
+        "bin": 32,
+        "from": "normal",
+        "to": "mitigating",
+        "alarm": "gps_sensor"
+      },
+      {
+        "bin": 33,
+        "from": "mitigating",
+        "to": "recovering",
+        "alarm": null
+      },
+      {
+        "bin": 35,
+        "from": "recovering",
+        "to": "normal",
+        "alarm": null
+      }
+    ],
+    "recovery_latencies_bins": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "flap_count": 4
+  },
+  "message_quarantine_guard": {
+    "total_packets": 52728,
+    "quarantined_packets": 414,
+    "quarantined_true_attack": 333,
+    "quarantined_false_positive": 81,
+    "passed_true_attack": 536,
+    "normal_traffic_untouched": 51778,
+    "attack_quarantine_rate": 0.383199079401611
+  },
+  "dead_reckoning_bridge": {
+    "note": "measured on the synthetic jam block -- no real jamming event exists in this dataset",
+    "2s_bridge": {
+      "error_m": 6.123682754698811,
+      "freeze_baseline_m": 6.778560115586745
+    },
+    "full_block": {
+      "duration_s": 22.200283,
+      "error_m": 1104.6360161527457,
+      "freeze_baseline_m": 88.94584396365279
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "accel_noise_std": 6.0,
+  "threshold": 11.14,
+  "abrupt_200m": {
+    "windows_in_region": 8,
+    "flagged_abs_in_region": 0,
+    "mean_delta_vs_clean": -0.32,
+    "max_delta_vs_clean": 0.0,
+    "detected": false
+  },
+  "gradual_200m_74s": {
+    "windows_in_region": 8,
+    "flagged_abs_in_region": 0,
+    "mean_delta_vs_clean": -0.78,
+    "max_delta_vs_clean": -0.15,
+    "detected": false
+  },
+  "gradual_65m_74s": {
+    "windows_in_region": 8,
+    "flagged_abs_in_region": 0,
+    "mean_delta_vs_clean": -0.26,
+    "max_delta_vs_clean": -0.05,
+    "detected": false
+  }
+}

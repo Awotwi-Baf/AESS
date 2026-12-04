@@ -1,0 +1,21 @@
+<section id="network-detail" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow">Attack Deep Dive</p>
+<h2 class="section-title">Network injection: foreign traffic on a trusting link</h2>
+<div style="display:flex; gap:40px;">
+<div class="chain" style="flex:1.3;">
+<div class="chain-box"><h3>1. Wait for the real upload to finish</h3><p>Lets the legitimate mission's own <code class="mono">MISSION_ACK</code> pass first, so setup traffic isn't mistaken for the attack.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow" style="background:var(--red);"></x-shape>
+<div class="chain-box" style="border-color:var(--red); border-width:2px;"><h3>2. Flood unsolicited mission packets</h3><p>Every 1s: <code class="mono">MISSION_COUNT(1)</code> + a bogus <code class="mono">MISSION_ITEM_INT</code> waypoint, uninvited, straight onto the shared link.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow" style="background:var(--red);"></x-shape>
+<div class="chain-box"><h3>3. ArduPilot mostly shrugs</h3><p>Not part of an active upload handshake, so the FC's own mission state machine drops most of it -- the real flight continues.</p></div>
+<x-shape kind="arrow-down" class="chain-arrow" style="background:var(--red);"></x-shape>
+<div class="chain-box"><h3>4. Traffic stops, verdict clears</h3><p>No damage to undo -- just silence, and the detector's quiet window lets the verdict revert.</p></div>
+</div>
+<div class="callout" style="flex:1; align-self:flex-start;">
+<p class="label">What this actually tests</p>
+<p>Not whether the airframe survives -- ArduPilot's own protocol handling already resists it. It tests whether the detection layer notices a stranger's traffic sharing the link at all, since MAVLink has no authentication by default.</p>
+</div>
+</div>
+<p class="footer-note">Detected by a burst-count heuristic: 3 or more mission-type packets within a 5-second window, after the real upload's own MISSION_ACK, flips the verdict to INJECTION.</p>
+<aside>That MISSION_ACK gate matters -- the legitimate upload itself is a tight packet burst, and without it every normal flight would false-positive.</aside>
+</section>

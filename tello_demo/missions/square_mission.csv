@@ -1,0 +1,5 @@
+x_cm,y_cm,z_cm,speed_cms,yaw_deg,note
+100,0,0,50,0,leg 1: forward 100cm
+0,100,0,50,0,leg 2: right 100cm
+-100,0,0,50,0,leg 3: back 100cm
+0,-100,0,50,0,leg 4: left 100cm, closes the square back at start

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live Defense Console</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>Live Defense Console</h1>
+    <p>Flies a clean mission with no built-in attack. QGroundControl and a live fusion
+       detector open automatically -- whatever it reports came from a real attacker.</p>
+  </div>
+  <div class="conn"><span class="status-dot" id="statusDot"></span><span id="connText">idle</span></div>
+</header>
+
+<div class="info-panel" id="infoPanel">
+  <h2>Waiting for an attacker?</h2>
+  <p>Give the attacker machine this dashboard's IP: <code id="lanIp">…</code> on port
+     <code id="attackerPort">…</code>, running <code>secondary_attacker</code>'s dashboard
+     (<code>../secondary_attacker</code>).</p>
+  <p>One-time setup on <b>this</b> machine, in the MAVProxy console (<code>screen -r sitl_jam</code>):</p>
+  <pre id="setupCmd">…</pre>
+  <p class="muted">Only needs to be run once per SITL session -- the link stays open after that.</p>
+  <div class="bridge-row">
+    <button id="openBridgeBtn">Open Bridge Now</button>
+    <span class="status-dot" id="bridgeDot"></span>
+    <span id="bridgeMsg" class="muted"></span>
+  </div>
+</div>
+
+<div class="controls">
+  <label for="missionSelect">Mission</label>
+  <select id="missionSelect"></select>
+  <button id="launchBtn" class="launch">Launch Clean Mission</button>
+  <button id="stopBtn" class="stop">Stop</button>
+</div>
+
+<div id="resultPanel" class="result-panel" style="display:none"></div>
+
+<div class="log-panel" id="log"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

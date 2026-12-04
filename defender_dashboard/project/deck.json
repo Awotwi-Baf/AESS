@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-11-17T00:40:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "Attacker & Defender Workflow",
+  "order": ["cover", "architecture", "bridge", "defender-setup", "defender-flight", "attacker-connect", "attacks", "jamming-detail", "spoofing-detail", "network-detail", "detection", "end-to-end", "reference"],
+  "sections": {
+    "s1": {"description": "An overview of the two machines and how they're wired together", "start": "cover"},
+    "s2": {"description": "What the defender console checks and flies, step by step", "start": "defender-setup"},
+    "s3": {"description": "How the attacker connects and what each attack really does", "start": "attacker-connect"},
+    "s4": {"description": "How the live detector catches all three independently", "start": "detection"},
+    "s5": {"description": "The full attack cycle end to end, plus a quick reference", "start": "end-to-end"}
+  },
+  "faces": {
+    "ibm-plex-sans": {"family": "IBM Plex Sans", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"},
+    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"}
+  },
+  "designSystems": []
+}

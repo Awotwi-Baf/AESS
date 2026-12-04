@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Defender Console</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>Defender Console</h1>
+    <p>Pick a mission, pick a scenario. QGroundControl and a live detector terminal open automatically.</p>
+  </div>
+  <div class="conn"><span class="status-dot" id="statusDot"></span><span id="connText">idle</span></div>
+</header>
+
+<div class="controls">
+  <label for="missionSelect">Mission</label>
+  <select id="missionSelect"></select>
+  <button id="stopBtn" class="stop">Stop</button>
+</div>
+
+<div class="cards">
+  <button class="scenario-card normal" data-scenario="normal">
+    <h2>Normal Flight</h2>
+    <p>Clean mission, no attack. Confirms zero false alarms.</p>
+  </button>
+  <button class="scenario-card jamming" data-scenario="jamming">
+    <h2>Jamming Detector</h2>
+    <p>Disables GPS1 mid-flight (SIM_GPS1_ENABLE=0).</p>
+  </button>
+  <button class="scenario-card spoofing" data-scenario="spoofing">
+    <h2>Spoofing Detector</h2>
+    <p>Injects a fabricated, drifting GPS_INPUT fix mid-flight.</p>
+  </button>
+  <button class="scenario-card network" data-scenario="network">
+    <h2>Network Attack Detector</h2>
+    <p>Floods unsolicited mission packets mid-flight.</p>
+  </button>
+  <button class="scenario-card fusion" data-scenario="fusion">
+    <h2>Fusion of All</h2>
+    <p>Jamming + spoofing + network, all at once.</p>
+  </button>
+</div>
+
+<div id="resultPanel" class="result-panel" style="display:none"></div>
+
+<div class="log-panel" id="log"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

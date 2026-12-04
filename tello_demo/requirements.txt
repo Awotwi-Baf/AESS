@@ -1,0 +1,6 @@
+numpy
+opencv-python
+# Only needed for --real (an actual Tello over Wi-Fi) and for the live
+# video path in challenge2_video_detector.py -- mock-mode telemetry
+# testing (realtime_demo_tello.py --mock) needs only numpy.
+djitellopy

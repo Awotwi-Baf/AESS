@@ -1,0 +1,233 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Two Sides of the Same Wire</title>
+<style>
+/* layout: two stacked left-to-right flow diagrams, defender then attacker, sharing one endpoint box */
+:root{
+  --bg:#EEF1F5; --surface:#FFFFFF; --surface-sunk:#F4F6F9; --fg:#141A23; --muted:#5B6472; --border:#C7CFDA;
+  --defender:#2563D4; --attacker:#C84A33; --mono-ink:#3A4250;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F141B; --surface:#182029; --surface-sunk:#121820; --fg:#E7EAEE; --muted:#93A0B0; --border:#30394763;
+    --defender:#6FA3FF; --attacker:#FF8468; --mono-ink:#C3CBD6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F141B; --surface:#182029; --surface-sunk:#121820; --fg:#E7EAEE; --muted:#93A0B0; --border:#30394763;
+  --defender:#6FA3FF; --attacker:#FF8468; --mono-ink:#C3CBD6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:'Inter',system-ui,sans-serif;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:40px 64px;
+}
+main{max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:40px;}
+h1{
+  font-family:'Space Grotesk',system-ui,sans-serif; font-weight:600;
+  font-size:clamp(1.6rem,3.6vw,2.3rem); letter-spacing:-0.01em; margin:0 0 6px; text-wrap:balance;
+}
+.lede{color:var(--muted); font-size:1.02rem; max-width:62ch; line-height:1.55; margin:0;}
+.lede code, .mapping code{font-family:'JetBrains Mono',monospace; font-size:0.88em; background:var(--surface-sunk); border:1px solid var(--border); border-radius:4px; padding:0 4px;}
+figure{margin:0; display:flex; flex-direction:column; gap:14px;}
+.fig-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.fig-head .side{
+  font-family:'Space Grotesk',system-ui,sans-serif; font-weight:600; font-size:1.3rem; letter-spacing:-0.01em;
+}
+.fig-head .side.defender{color:var(--defender);}
+.fig-head .side.attacker{color:var(--attacker);}
+.fig-head .tag{
+  font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted);
+  border:1px solid var(--border); border-radius:20px; padding:3px 10px;
+}
+.diagram-wrap{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px;
+  overflow-x:auto;
+}
+svg{display:block; width:100%; height:auto; min-width:640px;}
+figcaption{color:var(--muted); font-size:0.92rem; line-height:1.5; max-width:72ch;}
+.closing{
+  border-top:1px solid var(--border); padding-top:28px; display:flex; flex-direction:column; gap:10px;
+}
+.closing p{margin:0; color:var(--fg); font-size:1rem; line-height:1.6; max-width:68ch;}
+.closing p.muted{color:var(--muted); font-size:0.94rem;}
+.mapping{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px;
+}
+.mapping .row{
+  background:var(--surface-sunk); border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+  font-size:0.84rem; line-height:1.5;
+}
+.mapping .row .k{display:block; font-family:'Space Grotesk',system-ui,sans-serif; font-weight:600; font-size:0.85rem; margin-bottom:4px;}
+.mapping .row.jam .k{color:var(--muted);}
+.mapping .row.spoof .k{color:var(--muted);}
+.mapping .row.net .k{color:var(--muted);}
+@media (max-width:620px){
+  .mapping{grid-template-columns:1fr;}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<main>
+  <header>
+    <h1>Two Sides of the Same Wire</h1>
+    <p class="lede">Both consoles talk to the same vehicle over the same MAVLink link — one side is watching the packets, the other is the reason there's something worth watching. Each figure below traces what actually moves, packet by packet, for the three attacks this project runs: jamming, GPS spoofing, and network injection.</p>
+  </header>
+
+  <!-- DEFENDER FIGURE -->
+  <figure>
+    <div class="fig-head">
+      <span class="side defender">Defender side</span>
+      <span class="tag">detector_cli.py</span>
+    </div>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 460" role="img" aria-label="The drone's MAVLink stream flows into one live detector process, which runs three independent checks in parallel — a jamming check reading GPS fix-quality columns, a spoofing check reading position and motion columns, and a network check reading packet-identity columns — and all three feed a shared alert log.">
+        <defs>
+          <marker id="arrowD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g stroke="var(--defender)" fill="none" stroke-width="2" marker-end="url(#arrowD)" opacity="0.85">
+          <path d="M160,225 H210"/>
+          <path d="M370,225 H400 V80 H430"/>
+          <path d="M370,225 H430"/>
+          <path d="M370,225 H400 V370 H430"/>
+          <path d="M690,80 H760 V225 H780"/>
+          <path d="M690,225 H780"/>
+          <path d="M690,370 H760 V225 H780"/>
+        </g>
+        <text x="185" y="212" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">packets</text>
+        <text x="412" y="155" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">3 checks</text>
+        <text x="738" y="155" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">alerts</text>
+
+        <!-- Box A: SITL -->
+        <rect x="10" y="185" width="150" height="80" rx="10" fill="var(--surface-sunk)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="85" y="218" text-anchor="middle" font-size="13" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">ArduPilot SITL</text>
+        <text x="85" y="236" text-anchor="middle" font-size="10.5" fill="var(--muted)">the drone</text>
+
+        <!-- Box B: detector_cli.py -->
+        <rect x="210" y="185" width="160" height="80" rx="10" fill="var(--surface-sunk)" stroke="var(--defender)" stroke-width="1.5"/>
+        <text x="290" y="215" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">detector_cli.py</text>
+        <text x="290" y="233" text-anchor="middle" font-size="10" fill="var(--muted)">one live MAVLink</text>
+        <text x="290" y="246" text-anchor="middle" font-size="10" fill="var(--muted)">client, 3 checks inside</text>
+
+        <!-- Check box 1: Jamming -->
+        <rect x="430" y="20" width="260" height="120" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="450" y="44" font-size="13" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">Jamming detector</text>
+        <text x="450" y="64" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">reads  Status · Nstats</text>
+        <text x="450" y="78" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">· HDop</text>
+        <text x="450" y="98" font-size="10.5" fill="var(--muted)">flags when degraded rows</text>
+        <text x="450" y="112" font-size="10.5" fill="var(--muted)">exceed calibrated max + margin</text>
+
+        <!-- Check box 2: Spoofing -->
+        <rect x="430" y="165" width="260" height="120" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="450" y="189" font-size="13" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">GPS spoof validator</text>
+        <text x="450" y="209" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">reads  Lat · Lng · Spd</text>
+        <text x="450" y="223" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">· GCrs · AccX · GyrZ</text>
+        <text x="450" y="243" font-size="10.5" fill="var(--muted)">flags when predicted-vs-actual</text>
+        <text x="450" y="257" font-size="10.5" fill="var(--muted)">residual &gt; median + 4·MAD</text>
+
+        <!-- Check box 3: Network -->
+        <rect x="430" y="310" width="260" height="120" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="450" y="334" font-size="13" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">Network detector</text>
+        <text x="450" y="354" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">reads  MsgID · SrcPort</text>
+        <text x="450" y="368" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">· Length · Timestamp</text>
+        <text x="450" y="388" font-size="10.5" fill="var(--muted)">flags when one MsgID's repeat</text>
+        <text x="450" y="402" font-size="10.5" fill="var(--muted)">count &gt; median + 3·MAD</text>
+
+        <!-- Box F: alerts -->
+        <rect x="780" y="185" width="200" height="80" rx="10" fill="var(--surface-sunk)" stroke="var(--defender)" stroke-width="1.5"/>
+        <text x="880" y="215" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">Alert &amp; dashboard</text>
+        <text x="880" y="233" text-anchor="middle" font-size="10" fill="var(--muted)">terminal log + web</text>
+        <text x="880" y="246" text-anchor="middle" font-size="10" fill="var(--muted)">panel, updated live</text>
+      </svg>
+    </div>
+    <figcaption>One client reads every packet coming off the vehicle and runs three independent checks on it. Each check watches a different slice of the data and trips on a different, separately-calibrated threshold — tripping one doesn't mean the others agree, and a clean flight can brush close to any single threshold without crossing it.</figcaption>
+  </figure>
+
+  <!-- ATTACKER FIGURE -->
+  <figure>
+    <div class="fig-head">
+      <span class="side attacker">Attacker side</span>
+      <span class="tag">secondary_attacker/server.py</span>
+    </div>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 460" role="img" aria-label="The attacker console opens one MAVLink link to the vehicle and fires one of three attacks over it — a jamming attack that disables the simulated GPS1 receiver, a spoofing attack that blends a fake GPS2 fix into the EKF, and a network attack that floods the mission channel — all landing on the same ArduPilot SITL instance the defender's detectors are watching.">
+        <defs>
+          <marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g stroke="var(--attacker)" fill="none" stroke-width="2" marker-end="url(#arrowA)" opacity="0.85">
+          <path d="M160,225 H210"/>
+          <path d="M370,225 H400 V80 H430"/>
+          <path d="M370,225 H430"/>
+          <path d="M370,225 H400 V370 H430"/>
+          <path d="M690,80 H760 V225 H780"/>
+          <path d="M690,225 H780"/>
+          <path d="M690,370 H760 V225 H780"/>
+        </g>
+        <text x="185" y="212" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">connect()</text>
+        <text x="412" y="155" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">1 of 3</text>
+        <text x="738" y="155" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono, monospace">lands on</text>
+
+        <!-- Box A: attacker console -->
+        <rect x="10" y="185" width="150" height="80" rx="10" fill="var(--surface-sunk)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="85" y="215" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">Attacker console</text>
+        <text x="85" y="233" text-anchor="middle" font-size="10" fill="var(--muted)">Flask UI, port 5050</text>
+
+        <!-- Box B: link -->
+        <rect x="210" y="185" width="160" height="80" rx="10" fill="var(--surface-sunk)" stroke="var(--attacker)" stroke-width="1.5"/>
+        <text x="290" y="215" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">pymavlink link</text>
+        <text x="290" y="233" text-anchor="middle" font-size="10" fill="var(--muted)">target_ip : 14560</text>
+        <text x="290" y="246" text-anchor="middle" font-size="10" fill="var(--muted)">one connection, on demand</text>
+
+        <!-- Attack box 1: Jamming -->
+        <rect x="430" y="20" width="260" height="120" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="450" y="44" font-size="13" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">Jamming attack</text>
+        <text x="450" y="64" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">sends  PARAM_SET</text>
+        <text x="450" y="78" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">SIM_GPS1_ENABLE=0, /1.5s</text>
+        <text x="450" y="98" font-size="10.5" fill="var(--muted)">effect: GPS1 receiver off —</text>
+        <text x="450" y="112" font-size="10.5" fill="var(--muted)">fix genuinely degrades</text>
+
+        <!-- Attack box 2: Spoofing -->
+        <rect x="430" y="165" width="260" height="120" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="450" y="189" font-size="13" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">GPS spoof attack</text>
+        <text x="450" y="209" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">sends  GPS2_TYPE=14 +</text>
+        <text x="450" y="223" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">GPS_INPUT on gps_id=1</text>
+        <text x="450" y="243" font-size="10.5" fill="var(--muted)">effect: EKF blends the fake</text>
+        <text x="450" y="257" font-size="10.5" fill="var(--muted)">fix in — real position drift</text>
+
+        <!-- Attack box 3: Network -->
+        <rect x="430" y="310" width="260" height="120" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="450" y="334" font-size="13" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">Network injection</text>
+        <text x="450" y="354" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">sends  MISSION_COUNT +</text>
+        <text x="450" y="368" font-size="10.5" fill="var(--mono-ink)" font-family="JetBrains Mono, monospace">MISSION_ITEM_INT, flooded</text>
+        <text x="450" y="388" font-size="10.5" fill="var(--muted)">effect: mission channel floods —</text>
+        <text x="450" y="402" font-size="10.5" fill="var(--muted)">vehicle doesn't physically move</text>
+
+        <!-- Box F: vehicle -->
+        <rect x="780" y="185" width="200" height="80" rx="10" fill="var(--surface-sunk)" stroke="var(--attacker)" stroke-width="1.5"/>
+        <text x="880" y="215" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)" font-family="Space Grotesk, sans-serif">ArduPilot SITL</text>
+        <text x="880" y="233" text-anchor="middle" font-size="10" fill="var(--muted)">same vehicle the</text>
+        <text x="880" y="246" text-anchor="middle" font-size="10" fill="var(--muted)">detectors are watching</text>
+      </svg>
+    </div>
+    <figcaption>Only one attack runs at a time, chosen from the console. Jamming and network injection never touch the flight path — they corrupt sensor data or flood a channel without the EKF changing its belief. Spoofing is the exception: it's the only attack that makes the drone actually go somewhere it wasn't supposed to, because it feeds the EKF a fix the EKF is designed to trust.</figcaption>
+  </figure>
+
+  <div class="closing">
+    <p>The two figures share their rightmost and leftmost boxes for a reason: <code>detector_cli.py</code> and the attack packets above both terminate on the exact same SITL instance, over the exact same link. Nothing about the attacker's traffic is hidden from the defender by construction — every packet it sends is visible to whichever check happens to be watching that packet's columns.</p>
+    <p class="muted">Where the two sides line up column-for-column:</p>
+    <div class="mapping">
+      <div class="row jam"><span class="k">Jamming</span>attacker forces <code>Status/Nstats/HDop</code> bad → detector reads exactly those three columns.</div>
+      <div class="row spoof"><span class="k">Spoofing</span>attacker fakes <code>Lat/Lng</code> alone → detector catches it because <code>Spd/GCrs/AccX/GyrZ</code> don't move to match.</div>
+      <div class="row net"><span class="k">Network</span>attacker repeats one <code>MsgID</code> far past normal → detector's repeat-count statistic is built to notice exactly that.</div>
+    </div>
+  </div>
+</main>

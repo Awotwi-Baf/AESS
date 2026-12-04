@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Attacker Console</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>Secondary Attacker Console</h1>
+  <p>Run this on the attacker machine. Attacks fire over the network at the target drone and can run simultaneously.</p>
+</header>
+
+<div class="connect-bar">
+  <span class="status-dot" id="statusDot"></span>
+  <input id="ip" type="text" placeholder="target IP, e.g. 10.253.63.138" />
+  <input id="port" type="text" placeholder="port" value="14560" />
+  <button id="connectBtn">Connect</button>
+  <span id="connectMsg" style="color:#8A9099;font-size:13px"></span>
+</div>
+
+<div class="cards">
+  <div class="card jamming">
+    <h2>Jamming</h2>
+    <p class="desc">Disables the vehicle's GPS1 receiver via a repeated PARAM_SET (SIM_GPS1_ENABLE=0). Models an attacker with command-channel access cutting GPS, not RF jamming.</p>
+    <div class="state idle" id="state-jamming">IDLE</div>
+    <div class="btn-row">
+      <button data-attack="jamming" data-action="start">Start</button>
+      <button data-attack="jamming" data-action="stop" class="stop">Stop</button>
+    </div>
+  </div>
+
+  <div class="card spoofing">
+    <h2>GPS Spoofing</h2>
+    <p class="desc">Injects fabricated GPS_INPUT fixes that drift away from the real position — classic fake-data-insertion spoofing.</p>
+    <div class="state idle" id="state-spoofing">IDLE</div>
+    <div class="btn-row">
+      <button data-attack="spoofing" data-action="start">Start</button>
+      <button data-attack="spoofing" data-action="stop" class="stop">Stop</button>
+    </div>
+  </div>
+
+  <div class="card network">
+    <h2>Network Injection</h2>
+    <p class="desc">Floods unsolicited MISSION_COUNT / MISSION_ITEM_INT bursts outside of any legitimate mission upload — a waypoint-injection payload.</p>
+    <div class="state idle" id="state-network">IDLE</div>
+    <div class="btn-row">
+      <button data-attack="network" data-action="start">Start</button>
+      <button data-attack="network" data-action="stop" class="stop">Stop</button>
+    </div>
+  </div>
+</div>
+
+<div class="log-panel" id="log"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

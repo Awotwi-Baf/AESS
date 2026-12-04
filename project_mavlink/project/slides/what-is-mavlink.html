@@ -1,0 +1,24 @@
+<section id="what-is-mavlink" data-transition="fade" style="padding:128px 128px 160px;">
+<p class="eyebrow">The Protocol</p>
+<h2 class="section-title">What is MAVLink?</h2>
+<p class="intro">A lightweight messaging protocol for talking to drones. It's the actual language every piece of this project speaks -- ArduPilot, QGroundControl, the dashboards, and the attacker all communicate by sending and receiving MAVLink messages.</p>
+<div class="cards">
+<div class="card">
+<p class="tag">Transport</p>
+<h3>Just packets, over any link</h3>
+<p>TCP, UDP, or serial -- MAVLink doesn't care. In this project: TCP on <code class="mono">5760</code>/<code class="mono">5762</code>/<code class="mono">5763</code> locally, UDP on <code class="mono">14550</code> and <code class="mono">14560</code> over the network.</p>
+</div>
+<div class="card">
+<p class="tag">Message types</p>
+<h3>Named, numbered messages</h3>
+<p>Each one has a name and an ID.</p>
+<div class="msgs"><code>HEARTBEAT</code><code>GPS_RAW_INT</code><code>GPS_INPUT</code><code>MISSION_COUNT</code><code>PARAM_SET</code><code>COMMAND_LONG</code></div>
+</div>
+<div class="card warn">
+<p class="tag">No authentication</p>
+<h3>Anyone who can reach it is trusted</h3>
+<p>There's no built-in sender verification. The autopilot accepts any correctly-formed message -- which is the entire reason the attacks in this project work at all.</p>
+</div>
+</div>
+<p class="footer-note">Bidirectional and multi-party: QGC, the flight script, the detector, and the attacker can all be connected to the same link at once.</p>
+</section>

@@ -1,0 +1,37 @@
+{
+  "growth_median": -0.0231,
+  "growth_mad": 0.3227,
+  "threshold": 1.8907,
+  "wp7_clean": {
+    "num_windows": 74,
+    "flagged_total": 2,
+    "windows_overlapping_injection": 18,
+    "flagged_in_region": 1,
+    "max_growth_in_region": 2.6875,
+    "detected": true
+  },
+  "abrupt_200m": {
+    "num_windows": 74,
+    "flagged_total": 4,
+    "windows_overlapping_injection": 18,
+    "flagged_in_region": 3,
+    "max_growth_in_region": 2.798,
+    "detected": true
+  },
+  "gradual_200m_74s": {
+    "num_windows": 74,
+    "flagged_total": 2,
+    "windows_overlapping_injection": 18,
+    "flagged_in_region": 1,
+    "max_growth_in_region": 2.7954,
+    "detected": true
+  },
+  "gradual_65m_74s": {
+    "num_windows": 74,
+    "flagged_total": 2,
+    "windows_overlapping_injection": 18,
+    "flagged_in_region": 1,
+    "max_growth_in_region": 2.6679,
+    "detected": true
+  }
+}

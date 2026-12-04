@@ -1,0 +1,42 @@
+{
+  "note": "No real jamming event exists in the provided dataset; both missions show a ~4.7-4.8% background GPS-dropout rate uniformly across the whole flight, which is simulator sensor noise, not an attack. This detector is calibrated to that background rate. The sensitivity check below uses a clearly synthetic, injected jamming block since no real one is available to test against.",
+  "calibration": {
+    "source": "wp5 (real)",
+    "median": 0.04,
+    "worst_normal_window": 0.06,
+    "margin_rows": 3,
+    "threshold": 0.12
+  },
+  "false_alarm_check_real_wp7": {
+    "num_windows": 76,
+    "num_flagged": 0,
+    "flagged_fraction": 0.0,
+    "flagged_indices": []
+  },
+  "sensitivity_check_synthetic_jamming": {
+    "injected_row_range": [
+      1068,
+      1184
+    ],
+    "injected_fraction_of_mission": 0.05970149253731343,
+    "windows_overlapping_injection": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "windows_flagged": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "overlap_recall": 1.0
+  }
+}
